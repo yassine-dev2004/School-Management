@@ -18,7 +18,7 @@ class ApiResult<T> {
 
 class ApiService {
   static const String defaultBaseUrl =
-      'https://rio-openings-cognitive-four.trycloudflare.com/api';
+      'https://api.ecolepriveeibnkhaldoun.com/api';
 
   static String _normalizeUrl(String url) {
     var clean = url.trim().replaceAll(RegExp(r'/+$'), '');
@@ -34,7 +34,8 @@ class ApiService {
     if (saved == null || saved.trim().isEmpty) {
       return defaultBaseUrl;
     }
-    if (saved.contains('school-erp-backend-zkuh.onrender.com')) {
+    if (saved.contains('school-erp-backend-zkuh.onrender.com') ||
+        saved.contains('trycloudflare.com')) {
       await prefs.setString('custom_base_url', defaultBaseUrl);
       return defaultBaseUrl;
     }
