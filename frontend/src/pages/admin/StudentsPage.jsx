@@ -372,6 +372,8 @@ const StudentsPage = () => {
                   <div className="form-group">
                     <label>اسم المستخدم (معرف الدخول)</label>
                     <input
+                      name="edit-student-username"
+                      autoComplete="off"
                       className="input-field"
                       placeholder="اسم المستخدم"
                       value={form.username}
@@ -382,6 +384,8 @@ const StudentsPage = () => {
                     <label>كلمة المرور (اتركه فارغاً لعدم التغيير)</label>
                     <input
                       type="password"
+                      name="edit-student-password"
+                      autoComplete="new-password"
                       className="input-field"
                       placeholder="••••••••"
                       value={form.password}

@@ -323,6 +323,8 @@ const ParentsPage = () => {
                 <div className="form-group">
                   <label>اسم المستخدم (معرف الدخول)</label>
                   <input
+                    name="new-parent-username"
+                    autoComplete="off"
                     className="input-field"
                     placeholder="تلقائي إذا ترك فارغاً"
                     value={form.username}
@@ -333,6 +335,8 @@ const ParentsPage = () => {
                   <label>كلمة المرور {editing ? '(اتركه فارغاً لعدم التغيير)' : ''}</label>
                   <input
                     type="password"
+                    name="new-parent-password"
+                    autoComplete="new-password"
                     className="input-field"
                     placeholder={editing ? '••••••••' : 'افتراضي: parent123'}
                     value={form.password}

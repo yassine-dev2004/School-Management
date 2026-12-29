@@ -363,6 +363,8 @@ const TeachersPage = () => {
                 <div className="form-group">
                   <label>اسم المستخدم (معرف الدخول)</label>
                   <input
+                    name="new-teacher-username"
+                    autoComplete="off"
                     className="input-field"
                     placeholder="تلقائي إذا ترك فارغاً"
                     value={form.username}
@@ -373,6 +375,8 @@ const TeachersPage = () => {
                   <label>كلمة المرور {editing ? '(اتركه فارغاً لعدم التغيير)' : ''}</label>
                   <input
                     type="password"
+                    name="new-teacher-password"
+                    autoComplete="new-password"
                     className="input-field"
                     placeholder={editing ? '••••••••' : 'افتراضي: teacher123'}
                     value={form.password}
