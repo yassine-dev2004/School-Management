@@ -18,6 +18,9 @@ public class UserController {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+
     @GetMapping
     @PreAuthorize("hasAuthority('ADMINISTRATOR')")
     public List<User> getAllUsers() {
@@ -61,6 +64,51 @@ public class UserController {
                     return ResponseEntity.ok(userRepository.save(user));
                 })
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/profile/credentials")
+    public ResponseEntity<?> updateMyCredentials(@RequestBody java.util.Map<String, String> payload) {
+        org.springframework.security.core.Authentication auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !(auth.getPrincipal() instanceof com.school.management.security.UserDetailsImpl)) {
+            return ResponseEntity.status(401).build();
+        }
+        com.school.management.security.UserDetailsImpl currentUser = (com.school.management.security.UserDetailsImpl) auth.getPrincipal();
+        String currentPassword = payload.get("currentPassword");
+        String newUsername = payload.get("newUsername");
+        String newPassword = payload.get("newPassword");
+
+        if (currentPassword == null || currentPassword.trim().isEmpty()) {
+            return ResponseEntity.badRequest().body(java.util.Map.of("message", "يرجى إدخال كلمة المرور الحالية للتأكيد"));
+        }
+
+        User user = userRepository.findById(currentUser.getId()).orElse(null);
+        if (user == null) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (!passwordEncoder.matches(currentPassword, user.getPassword())) {
+            return ResponseEntity.badRequest().body(java.util.Map.of("message", "كلمة المرور الحالية غير صحيحة"));
+        }
+
+        if (newUsername != null && !newUsername.trim().isEmpty() && !newUsername.trim().equals(user.getUsername())) {
+            if (userRepository.existsByUsername(newUsername.trim())) {
+                return ResponseEntity.badRequest().body(java.util.Map.of("message", "اسم المستخدم مستخدم بالفعل، اختر اسماً آخر"));
+            }
+            user.setUsername(newUsername.trim());
+        }
+
+        if (newPassword != null && !newPassword.trim().isEmpty()) {
+            if (newPassword.trim().length() < 4) {
+                return ResponseEntity.badRequest().body(java.util.Map.of("message", "كلمة المرور الجديدة يجب أن تكون 4 أحرف على الأقل"));
+            }
+            user.setPassword(passwordEncoder.encode(newPassword.trim()));
+        }
+
+        userRepository.save(user);
+        return ResponseEntity.ok(java.util.Map.of(
+                "message", "تم تحديث بيانات تسجيل الدخول بنجاح",
+                "username", user.getUsername()
+        ));
     }
 
     @PutMapping("/{id}")
