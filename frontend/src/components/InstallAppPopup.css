@@ -1,129 +1,138 @@
-.install-popup-overlay {
+.install-banner {
   position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(4px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 720px;
   z-index: 9999;
-  padding: 16px;
-  animation: installFadeIn 0.25s ease-out;
-}
-
-.install-popup-card {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 28px 24px 24px;
-  text-align: center;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  animation: installScaleIn 0.25s ease-out;
-}
-
-.install-popup-close {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: none;
-  background: #f1f5f9;
-  color: #475569;
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  animation: installBannerSlideUp 0.25s ease-out;
 }
 
-.install-popup-close:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+.install-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-.install-popup-icon {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 16px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, #1e3a8a, #0f172a);
+.install-banner-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(251, 191, 36, 0.16);
   color: #fbbf24;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.3);
 }
 
-.install-popup-title {
-  margin: 0 0 10px;
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: #0f172a;
-}
-
-.install-popup-desc {
-  margin: 0 0 22px;
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #475569;
-}
-
-.install-popup-actions {
+.install-banner-text {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2px;
+  min-width: 0;
 }
 
-.install-popup-btn-primary {
-  width: 100%;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1e3a8a, #0f172a);
-  color: #ffffff;
-  font-size: 1rem;
+.install-banner-text strong {
+  font-size: 0.95rem;
   font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.install-banner-text span {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.install-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.install-banner-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #fbbf24;
+  color: #0f172a;
+  font-size: 0.86rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.install-popup-btn-primary:hover {
+.install-banner-btn:hover {
   opacity: 0.94;
   transform: translateY(-1px);
 }
 
-.install-popup-btn-secondary {
-  width: 100%;
-  padding: 10px 18px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #f8fafc;
-  color: #475569;
-  font-size: 0.92rem;
-  font-weight: 600;
+.install-banner-close {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
-.install-popup-btn-secondary:hover {
-  background: #f1f5f9;
+.install-banner-close:hover {
+  background: rgba(255, 255, 255, 0.24);
 }
 
-@keyframes installFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@media (max-width: 768px) {
+  .install-banner {
+    bottom: 74px;
+    width: calc(100% - 20px);
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .install-banner-text span {
+    display: none;
+  }
+
+  .install-banner-text strong {
+    font-size: 0.85rem;
+    white-space: normal;
+    line-height: 1.3;
+  }
+
+  .install-banner-btn {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
 }
 
-@keyframes installScaleIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes installBannerSlideUp {
+  from { opacity: 0; transform: translate(-50%, 16px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
 }
