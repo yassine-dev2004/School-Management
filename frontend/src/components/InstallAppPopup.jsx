@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Smartphone, Download, X } from 'lucide-react';
 import './InstallAppPopup.css';
 
-const APK_DOWNLOAD_URL = 'https://drive.google.com/drive/folders/1H5vK3hJP4dEipgAwYmd-C8e1lrjsTO62';
+const APK_DOWNLOAD_URL = '/bn-khaldoun.apk';
 const DISMISS_KEY = 'bn_khaldoun_install_popup_dismissed';
 
 const InstallAppPopup = () => {
@@ -22,7 +22,13 @@ const InstallAppPopup = () => {
   };
 
   const handleInstall = () => {
-    window.open(APK_DOWNLOAD_URL, '_blank', 'noopener,noreferrer');
+    const link = document.createElement('a');
+    link.href = APK_DOWNLOAD_URL;
+    link.setAttribute('download', 'bn-khaldoun.apk');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
     sessionStorage.setItem(DISMISS_KEY, '1');
     setVisible(false);
   };

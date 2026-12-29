@@ -6,7 +6,6 @@ import {
   UserCheck, ClipboardList, Baby, Megaphone, LogOut
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import InstallAppPopup from '../InstallAppPopup';
 import './DashboardLayout.css';
 
 const DashboardLayout = () => {
@@ -157,8 +156,6 @@ const DashboardLayout = () => {
           <span>القائمة</span>
         </button>
       </nav>
-
-      <InstallAppPopup />
     </div>
   );
 };

@@ -5,6 +5,7 @@ import { ToastProvider } from './context/ToastContext';
 import ToastContainer from './components/ToastContainer';
 import ConfirmModal from './components/ConfirmModal';
 import ServerStatusNotice from './components/ServerStatusNotice';
+import InstallAppPopup from './components/InstallAppPopup';
 import DashboardLayout from './components/Layout/DashboardLayout';
 import ErrorBoundary from './components/ErrorBoundary';
 import { startKeepAlive } from './api/axios';
@@ -95,6 +96,7 @@ function App() {
             <ToastContainer />
             <ConfirmModal />
             <ServerStatusNotice />
+            <InstallAppPopup />
           </ErrorBoundary>
         </ToastProvider>
       </AuthProvider>
